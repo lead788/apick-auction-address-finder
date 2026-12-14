@@ -1,0 +1,51 @@
+{
+  "sampleKind": "csv",
+  "sampleFile": "sample.csv",
+  "column": "주소",
+  "sampleCsv": "주소,메모\r\n서울특별시 강서구 등촌동 123-4,행1\r\n",
+  "sampleValues": [
+    "서울특별시 강서구 등촌동 123-4"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/court_auction_address": {
+      "query": "서울특별시 강서구 등촌동 123-4",
+      "total": 1,
+      "matches": [
+        {
+          "match_score": 80,
+          "caseNo": "2025타경12345",
+          "court": "예시남부지방법원",
+          "address": "서울특별시 강서구 등촌동 123-4",
+          "propertyKind": "아파트",
+          "minimumPrice": 288000000,
+          "saleDate": "2026-12-22"
+        }
+      ],
+      "cost": 30
+    }
+  },
+  "expect": {
+    "일치점수": 80,
+    "사건번호": "2025타경12345"
+  },
+  "expectedRows": [
+    {
+      "입력값": "서울특별시 강서구 등촌동 123-4",
+      "일치점수": 80,
+      "사건번호": "2025타경12345",
+      "법원": "예시남부지방법원",
+      "소재지": "서울특별시 강서구 등촌동 123-4",
+      "종류": "아파트",
+      "최저가": "288,000,000",
+      "매각기일": "2026-12-22",
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/court_auction_address"
+  ],
+  "expectedFirstParams": {
+    "address": "서울특별시 강서구 등촌동 123-4"
+  }
+}
